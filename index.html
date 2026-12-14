@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HireFunnel · Clickable prototype</title>
+<meta name="description" content="Clickable prototype of HireFunnel, a context-aware resume and video screening tool. Portfolio project with fictional data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F7F9;font-family:Inter,system-ui,sans-serif;color:#16181D;font-size:14px;line-height:1.5}
+a{color:#1F5FD1}
+button,textarea,input{font-family:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header{background:#fff;border-bottom:1px solid #E3E6EB}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-size:18px}
+.chip{font-size:12px;color:#5B6270;border:1px solid #E3E6EB;border-radius:999px;padding:2px 10px}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+.btn{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #E3E6EB;background:#fff;color:#16181D;font-weight:500;font-size:14px;cursor:pointer}
+.btn.on{border-color:#BFD0F2;background:#EAF0FB;color:#174AA6;font-weight:600}
+.btn.primary{background:#1F5FD1;border-color:#1F5FD1;color:#fff;font-weight:600;min-height:44px;padding:0 20px;font-size:15px}
+.btn.primary:disabled{background:#D5DAE1;border-color:#D5DAE1;color:#5B6270;cursor:not-allowed}
+.btn.outline{border-color:#1F5FD1;color:#1F5FD1;font-weight:600}
+.btn.green{background:#1E7A4C;border-color:#1E7A4C;color:#fff;font-weight:600;min-height:44px;padding:0 20px;font-size:15px}
+.btn.red{border-color:#B42318;color:#B42318;font-weight:600;min-height:44px;padding:0 20px;font-size:15px}
+.btn.sm{min-height:36px;font-size:13px;font-weight:600;white-space:nowrap}
+.link{border:none;background:none;padding:0;color:#1F5FD1;font-weight:600;font-size:14px;cursor:pointer;text-align:left}
+main{padding:28px 0 64px;display:flex;flex-direction:column;gap:20px}
+.eyebrow{font-size:13px;color:#5B6270;font-weight:500}
+h1{font-size:26px;line-height:1.2;margin-top:4px}
+.card{background:#fff;border:1px solid #E3E6EB;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.between{justify-content:space-between}
+.muted{color:#5B6270}
+.note{font-size:12px;font-weight:600;color:#5B3FA8;background:#F1EDFB;border-radius:999px;padding:2px 10px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.p-green{background:#E6F4EC;color:#14532D}.p-red{background:#FEF3F2;color:#8A1C12}.p-grey{background:#F1F2F4;color:#3A404A}.p-amber{background:#FFF4E0;color:#6B3F00}
+.tag{border-radius:6px;padding:2px 9px;font-size:13px;font-weight:500}
+.cols{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.cols>.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.cols>.side{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.cols>.half{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.drop{border:1.5px dashed #C9CED6;border-radius:12px;padding:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.ok{border:1px solid #CDE7D8;background:#F3FAF6;border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.warn{background:#FFF4E0;border:1px solid #F3D9A6;border-radius:12px;padding:14px 16px;color:#6B3F00}
+.bad{background:#FEF3F2;border:1px solid #F4C7C3;border-radius:12px;padding:12px 14px}
+.good{background:#E6F4EC;border:1px solid #CDE7D8;border-radius:12px;padding:12px 16px;color:#14532D}
+.tip{background:#F6F7F9;border-radius:12px;padding:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:14px 16px}
+.stat small{display:block;font-size:12px;color:#5B6270;font-weight:600}
+.stat b{font-size:24px}
+ul,ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.scroll{overflow-x:auto}
+.tbl{min-width:960px}
+.tr{display:grid;grid-template-columns:36px 150px 70px 90px 70px minmax(0,1fr) 190px 150px;gap:8px;padding:10px 8px;border-bottom:1px solid #EEF0F3;align-items:start}
+.th{color:#5B6270;font-size:12px;font-weight:600;border-bottom:1px solid #E3E6EB;padding:8px}
+textarea{border:1px solid #C9CED6;border-radius:8px;padding:10px;font-size:14px;resize:vertical;width:100%}
+.ov{border:1px solid #BFD0F2;background:#F3F7FE;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.sl{border:1px solid #E3E6EB;border-radius:12px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.num{width:40px;height:40px;border-radius:10px;background:#EAF0FB;color:#174AA6;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex:none}
+.scores{display:flex;gap:18px;flex:none}
+.scores small{display:block;font-size:12px;color:#5B6270}
+.log{display:flex;gap:12px}.log span:first-child{color:#5B6270;white-space:nowrap;font-variant-numeric:tabular-nums}
+.video{aspect-ratio:16/9;background:#1E222A;border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative}
+.video span{position:absolute;right:12px;bottom:10px;color:#fff;font-size:13px;background:rgba(0,0,0,.5);border-radius:4px;padding:1px 6px}
+blockquote{margin:0;padding:8px 12px;background:#F6F7F9;border-radius:8px;color:#3A404A}
+code{font-size:13px;color:#8A1C12;background:#fff;border:1px solid #F4C7C3;border-radius:6px;padding:2px 8px}
+label.check{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-weight:500}
+label.check input{width:20px;height:20px;accent-color:#1F5FD1}
+footer{padding:0 0 32px;color:#5B6270;font-size:13px}
+body.hide-notes .note{display:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+
+var CANDS = [
+  { id: 'ananya', rank: 1, name: 'Ananya Rao', kw: 82, ai: 91, video: 88, years: '3.5', reason: 'Power BI sales dashboard used by 40 stores; SQL + Python across 3 projects', matched: ['SQL', 'Python', 'Power BI', 'Azure'], missing: ['dbt'], aiReasons: ['Power BI shown in a shipped project: a store sales dashboard used by 40 stores.', 'SQL and Python used together in 3 projects, with outcomes stated.', 'Azure exposure (nice-to-have) through a data migration.'], quotes: ['"I rebuilt our weekly sales report as a Power BI dashboard, and store managers stopped asking me for Excel exports."', '"First I\'d sit with the merchandising team and find out which numbers they don\'t trust."'], videoReasons: ['Specific example with a measurable outcome (40 stores, weekly report replaced).', 'Clear first-month plan tied to the role.'], device: 'phone camera file, no C2PA AI marker, encoder not on blocklist.' },
+  { id: 'karthik', rank: 2, name: 'Karthik Menon', kw: 90, ai: 84, video: 79, years: '5', reason: 'Strong SQL; led a migration to Azure SQL; less Power BI depth', matched: ['SQL', 'Python', 'Power BI', 'Azure'], missing: ['dbt'], aiReasons: ['Led migration of 60 reports to Azure SQL.', 'Query tuning cut report time from 20 to 3 minutes.', 'Power BI appears in one small project only.'], quotes: ['"We moved sixty reports to Azure SQL without missing a single Monday deadline."', '"I\'d like to get deeper into Power BI modelling."'], videoReasons: ['Clear, specific migration example.', 'Little on working with business stakeholders.'], device: 'phone camera file, no C2PA AI marker, encoder not on blocklist.' },
+  { id: 'rohan', rank: 3, name: 'Rohan Das', kw: 88, ai: 80, video: null, years: '4', reason: 'SQL and Power BI reporting for a logistics firm', matched: ['SQL', 'Python', 'Power BI'], missing: ['Azure', 'dbt'], aiReasons: ['Power BI reporting for a logistics team.', 'SQL evidence across two roles.'], tag: 'Encoder tag: HeyGen 2.1 (on AI-tool blocklist)' },
+  { id: 'fatima', rank: 4, name: 'Fatima Sheikh', kw: 71, ai: 89, video: 90, years: '3', reason: 'Writes "Tableau", not "Power BI", but strong dashboard outcomes: low keyword match, high evidence', matched: ['SQL', 'Python'], missing: ['Power BI', 'dbt', 'Azure'], aiReasons: ['Equivalent dashboard work: Tableau dashboards for a 12-person sales team.', 'Python forecasting model reduced stock-outs; outcome stated.', 'Keyword score is low only because she uses a different BI tool.'], quotes: ['"My forecast flagged the festival-season stock-outs two weeks early."', '"Tools change. What I care about is whether the number gets used."'], videoReasons: ['Concrete example with timing and impact.', 'Explains trade-offs clearly in plain language.'], device: 'phone camera file, no C2PA AI marker, encoder not on blocklist.' },
+  { id: 'meera', rank: 5, name: 'Meera Iyer', kw: 76, ai: 83, video: 84, years: '1', reason: 'Retail analytics internship with SQL + Python on real sales data', matched: ['SQL', 'Python', 'Power BI'], missing: ['Azure', 'dbt'], aiReasons: ['Internship used SQL and Python on real retail sales data.', 'Power BI evidence is from coursework, not production.', 'Clear write-ups of method and results.'], quotes: ['"I found that 8% of returns came from one size-chart error."', '"I explain the finding first and the method second."'], videoReasons: ['Specific finding with a number.', 'Well structured: finding, then method.'], device: 'phone camera file, no C2PA AI marker, encoder not on blocklist.' },
+  { id: 'arjun', rank: 6, name: 'Arjun Patel', kw: 95, ai: 62, video: 70, years: '2', reason: 'Lists 14 tools in a skills block; little project evidence (keyword-stuffing signal)', matched: ['SQL', 'Python', 'Power BI', 'Azure', 'dbt'], missing: [], aiReasons: ['All 5 skills appear only in a list of 14 tools.', 'Projects describe tasks, not outcomes.', 'High keyword score with low evidence: a keyword-stuffing pattern.'], quotes: ['"I have worked with many tools like SQL, Python, Power BI, Azure and more."', '"I am a quick learner."'], videoReasons: ['General statements, no specific example.', 'Doesn\'t connect experience to the role.'], device: 'webcam file, no C2PA AI marker, encoder not on blocklist.' },
+  { id: 'vikram', rank: 7, name: 'Vikram Singh', kw: 74, ai: 75, video: 81, years: '4', reason: 'Solid SQL finance reporting; light Python; strong on video', matched: ['SQL', 'Power BI'], missing: ['Python', 'Azure', 'dbt'], aiReasons: ['4 years of SQL reporting for finance.', 'Python mentioned once, with no project evidence.', 'Power BI used for monthly finance packs.'], quotes: ['"Every month-end I own the numbers the CFO presents."', '"I want to move from reporting what happened to explaining why."'], videoReasons: ['Clear ownership and responsibility.', 'Motivation tied to the analytical side of the role.'], device: 'phone camera file, no C2PA AI marker, encoder not on blocklist.' },
+  { id: 'sneha', rank: 8, name: 'Sneha Kulkarni', kw: 69, ai: 78, video: null, years: '2', reason: 'Marketing analytics with SQL and Power BI', matched: ['SQL', 'Power BI'], missing: ['Python', 'Azure', 'dbt'], aiReasons: ['Campaign dashboards in Power BI.', 'SQL used for campaign data pulls.'], tag: 'C2PA: digitalSourceType = trainedAlgorithmicMedia (AI-generated)' },
+  { id: 'imran', rank: 14, name: 'Imran Qureshi', kw: 70, ai: 72, video: null, years: '3', reason: 'Reporting analyst, SQL and Excel', matched: ['SQL'], missing: ['Python', 'Power BI', 'Azure', 'dbt'], aiReasons: ['SQL and Excel reporting.', 'No BI tool evidence.'], tag: 'Software tag: Synthesia (on AI-tool blocklist)', hidden: true }
+];
+var BY = {};
+CANDS.forEach(function (c) {
+  c.resume = Math.round((0.4 * c.kw + 0.6 * c.ai) * 10) / 10;
+  c.final = c.video == null ? null : Math.round((c.resume + c.video) / 2);
+  BY[c.id] = c;
+});
+var BASE = CANDS.filter(function (c) { return c.video != null; }).sort(function (a, b) { return b.final - a.final; }).slice(0, 5).map(function (c) { return c.id; });
+
+var S = {
+  view: 'apply', tab: 'ranked',
+  apply: { resume: false, video: false, consent: false, submitted: false },
+  overrides: {}, overrideFor: null, draft: '', sent: false,
+  decisions: {}, profileId: 'ananya', noteDraft: '', log: []
+};
+
+function isShort(id) { var o = S.overrides[id]; return o ? o.dir === 'in' : BASE.indexOf(id) >= 0; }
+function shortList() { return CANDS.filter(function (c) { return c.video != null && isShort(c.id); }).sort(function (a, b) { return b.final - a.final; }); }
+function addLog(text) { var n = S.log.length; S.log.push({ t: '15 Dec ' + (10 + Math.floor((43 + n) / 60)) + ':' + String((43 + n) % 60).padStart(2, '0'), text: text }); }
+function decPill(d) { return d === 'Interview' ? 'p-green' : d === 'Reject' ? 'p-red' : 'p-grey'; }
+function list(xs, tag) { return xs.map(function (x) { return '<' + tag + '>' + esc(x) + '</' + tag + '>'; }).join(''); }
+var CHECK = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3 3 7-7" fill="none" stroke="#1E7A4C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function header() {
+  var tabs = [['apply', '1 · Candidate: Apply'], ['recruiter', '2 · Recruiter: Ranking'], ['manager', '3 · Hiring manager: Shortlist'], ['profile', '4 · Candidate profile']];
+  return '<header><div class="wrap bar"><div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 5h20l-7 8v7l-6 3v-10z" fill="none" stroke="#1F5FD1" stroke-width="2" stroke-linejoin="round"/></svg><b>HireFunnel</b><span class="chip">Prototype · fictional data</span></div><nav aria-label="Prototype screens">' +
+    tabs.map(function (t) { return '<button type="button" class="btn' + (S.view === t[0] ? ' on' : '') + '" data-go="' + t[0] + '"' + (S.view === t[0] ? ' aria-current="page"' : '') + '>' + t[1] + '</button>'; }).join('') +
+    '</nav></div></header>';
+}
+
+function applyView() {
+  var a = S.apply;
+  var missing = []; if (!a.resume) missing.push('resume'); if (!a.video) missing.push('video'); if (!a.consent) missing.push('consent');
+  var h = '<div class="cols"><section class="main"><div><p class="eyebrow">Lumen Retail (fictional) · Chennai · Hybrid</p><h1>Apply: Data Analyst</h1></div>';
+  if (a.submitted) {
+    h += '<div class="card" style="padding:32px"><div class="row"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#E6F4EC"/><path d="M10 16.5l4 4 8-9" fill="none" stroke="#1E7A4C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 style="font-size:22px">Application received</h2></div>' +
+      '<p>Application ID <strong>HF-24-0312</strong>. We\'ve emailed you a copy.</p><p>Expect a decision by <strong>22 Dec 2026</strong>. We\'ll email you either way, and if you\'re not shortlisted we\'ll tell you at which stage and why.</p>' +
+      '<div class="row"><button type="button" class="btn" data-act="reset">Start over</button><button type="button" class="btn outline" data-go="recruiter">See the recruiter view →</button></div></div>';
+  } else {
+    h += '<div class="card"><div class="row"><h2 style="font-size:18px">1. Your resume</h2><span class="muted">PDF, up to 5 MB</span></div>' +
+      (a.resume ? '<div class="ok"><span class="row" style="gap:10px">' + CHECK + '<strong>ananya_rao_resume.pdf</strong><span class="muted">182 KB</span></span><button type="button" class="link" data-act="rmResume">Remove</button></div>'
+        : '<div class="drop"><span class="muted">Drop your PDF here, or choose a file</span><button type="button" class="btn outline" data-act="addResume">Attach sample resume</button></div>') + '</div>';
+    h += '<div class="card"><div class="row"><h2 style="font-size:18px">2. Your video resume</h2><span class="muted">MP4, MOV or WebM · up to 200 MB · 2–3 minutes</span><span class="note">M1 · video drop-off risk → guidance (F-38)</span></div>' +
+      '<div class="grid2"><div class="tip"><p style="font-weight:600;margin-bottom:8px">Not sure what to say? Answer one or two:</p><ol><li>Tell us about a project you\'re proud of. What problem did it solve?</li><li>Walk us through a time data changed a decision.</li><li>Why this role, and what would you do in your first month?</li></ol></div>' +
+      '<div class="tip"><p style="font-weight:600;margin-bottom:8px">Recording tips</p><ul><li>Quiet room, camera at eye level, landscape.</li><li>Talk naturally. We score what you say, never how you look or sound.</li><li>One take is fine. No editing needed.</li></ul></div></div>' +
+      '<div class="warn"><strong>Before you record, turn off "AI enhance", beauty filters and background effects</strong> on your phone or app. Videos with any AI trace in their file data are automatically rejected.</div>' +
+      (a.video ? '<div class="ok"><span class="row" style="gap:10px">' + CHECK + '<strong>intro_video.mp4</strong><span class="muted">2:41 · 86 MB</span></span><button type="button" class="link" data-act="rmVideo">Remove</button></div>'
+        : '<div class="drop"><span class="muted">Drop your video here, or choose a file</span><button type="button" class="btn outline" data-act="addVideo">Attach sample video</button></div>') + '</div>';
+    h += '<div class="card"><div class="row"><h2 style="font-size:18px">3. How we screen your application</h2><span class="note">M2 · AI notice + consent (F-06, non-negotiable)</span></div><ul>' +
+      '<li>AI reads your resume in context, looking for evidence of the skills in the job, not just keywords. Every score comes with written reasons.</li>' +
+      '<li>If you reach the shortlist stage, your video is transcribed and scored on <strong>what you say</strong>. We never score your face, accent or voice.</li>' +
+      '<li>Videos with an AI trace in their file data (AI-generated or AI-edited) are rejected automatically, and we tell you why.</li>' +
+      '<li>People on the hiring team make the final decision.</li><li>We keep your files for 180 days after the role closes, then delete them.</li></ul>' +
+      '<label class="check"><input type="checkbox" data-act="consent"' + (a.consent ? ' checked' : '') + '> I understand how my application is screened and I agree.</label></div>';
+    h += '<div class="row"><button type="button" class="btn primary" data-act="submit"' + (missing.length ? ' disabled' : '') + '>Submit application</button><span class="muted">' + (missing.length ? 'Still needed: ' + missing.join(', ') + '.' : 'Ready to submit.') + '</span></div>';
+  }
+  h += '</section><aside class="side"><div class="card"><h2 style="font-size:16px">About the role</h2><div><p class="muted" style="font-size:13px;font-weight:600;margin-bottom:6px">Must-have skills</p><div class="row" style="gap:6px"><span class="tag" style="background:#EAF0FB;color:#174AA6">SQL</span><span class="tag" style="background:#EAF0FB;color:#174AA6">Python</span><span class="tag" style="background:#EAF0FB;color:#174AA6">Power BI</span></div></div>' +
+    '<div><p class="muted" style="font-size:13px;font-weight:600;margin-bottom:6px">Nice to have</p><div class="row" style="gap:6px"><span class="tag p-grey">Azure</span><span class="tag p-grey">dbt</span></div></div><p>Applications close <strong>18 Dec 2026</strong>.</p></div>' +
+    '<div class="card"><h2 style="font-size:16px">What happens next</h2><ol><li>Your resume is scored against the role.</li><li>Top candidates\' videos are checked and scored.</li><li>The hiring team reviews a shortlist with reasons.</li><li>You hear back by email, either way.</li></ol></div></aside></div>';
+  return h;
+}
+
+function recruiterView() {
+  var sl = shortList();
+  var h = '<div class="stats"><div class="stat"><small>Applied</small><b>312</b></div><div class="stat"><small>Resume top N1</small><b>20</b></div><div class="stat"><small>AI-trace rejected</small><b style="color:#B42318">3</b></div><div class="stat"><small>Videos scored</small><b>17</b></div><div class="stat"><small>Shortlist N2</small><b style="color:#1E7A4C">' + sl.length + '</b></div></div>';
+  h += '<div class="card"><div class="row between"><div class="row" role="tablist" style="gap:6px"><button type="button" role="tab" class="btn' + (S.tab === 'ranked' ? ' on' : '') + '" data-tab="ranked">Resume ranking (top 20)</button><button type="button" role="tab" class="btn' + (S.tab === 'rejected' ? ' on' : '') + '" data-tab="rejected">AI-trace rejected (3)</button></div><span class="note">M3 · reasons on every score + override with reason (F-12, F-28)</span></div>';
+  if (S.tab === 'ranked') {
+    h += '<div class="scroll"><div class="tbl" role="table" aria-label="Resume ranking"><div class="tr th" role="row"><span>#</span><span>Candidate</span><span>Keyword</span><span>Contextual AI</span><span>Resume</span><span>Top reason</span><span>Stage</span><span>Action</span></div>';
+    CANDS.filter(function (c) { return !c.hidden; }).forEach(function (c) {
+      var short = c.video != null && isShort(c.id), ov = S.overrides[c.id], stage, cls;
+      if (c.video == null) { stage = 'Rejected: AI trace'; cls = 'p-red'; }
+      else if (short) { stage = ov ? 'Shortlisted · override' : 'Shortlisted · final ' + c.final; cls = 'p-green'; }
+      else { stage = ov ? 'Removed · override' : 'Not shortlisted · final ' + c.final; cls = 'p-grey'; }
+      h += '<div class="tr" role="row"><span class="muted">' + c.rank + '</span><span><button type="button" class="link" data-open="' + c.id + '">' + esc(c.name) + '</button></span><span>' + c.kw + '</span><span>' + c.ai + '</span><span style="font-weight:600">' + c.resume + '</span><span style="color:#3A404A">' + esc(c.reason) + '</span><span><span class="pill ' + cls + '">' + stage + '</span></span><span>' +
+        (c.video == null ? '<span class="muted" style="font-size:12px">Locked: AI-trace rule</span>' : '<button type="button" class="btn sm" data-override="' + c.id + '">' + (short ? 'Remove…' : 'Add to shortlist…') + '</button>') + '</span></div>';
+    });
+    h += '<p class="muted" style="margin:10px 8px 0;font-size:13px">+ 12 more in the top 20 · 292 not shortlisted at the resume stage</p></div></div>';
+  } else {
+    h += '<p style="color:#3A404A">Any AI trace in a video\'s file data rejects the profile automatically. The exact tag found is saved as the reason and sent to the candidate.</p>';
+    CANDS.filter(function (c) { return c.video == null; }).forEach(function (c) {
+      h += '<div class="bad row" style="gap:8px 16px"><strong>' + esc(c.name) + '</strong><span class="muted">Resume rank ' + c.rank + ' · resume ' + c.resume + '</span><code>' + esc(c.tag) + '</code><span class="muted" style="font-size:13px">Candidate emailed · 15 Dec 09:06</span></div>';
+    });
+  }
+  if (S.overrideFor) {
+    var of = BY[S.overrideFor], ofShort = isShort(of.id);
+    h += '<div class="ov"><label for="ov-reason" style="font-weight:600">' + (ofShort ? 'Remove ' : 'Add ') + esc(of.name) + (ofShort ? ' from' : ' to') + ' the shortlist: why?</label><textarea id="ov-reason" rows="3" data-input="draft" placeholder="Reason (required, saved to the audit log)">' + esc(S.draft) + '</textarea><div class="row"><button type="button" class="btn primary" id="ov-confirm" data-act="confirmOverride"' + (S.draft.trim() ? '' : ' disabled') + '>Confirm override</button><button type="button" class="btn" data-act="cancelOverride">Cancel</button></div></div>';
+  }
+  h += '<div class="row" style="border-top:1px solid #EEF0F3;padding-top:16px">' + (S.sent
+    ? '<span style="color:#1E7A4C;font-weight:600">Sent to Priya Nair · 15 Dec 10:42</span><button type="button" class="btn" data-go="manager">Open hiring manager view →</button>'
+    : '<button type="button" class="btn primary" data-act="send">Send shortlist (' + sl.length + ') to hiring team</button><span class="muted">Priya Nair (hiring manager) gets an email with a dashboard link.</span>') + '</div></div>';
+  var audit = [{ t: '15 Dec 09:00', text: 'Role closed: 312 applications parsed and scored' }, { t: '15 Dec 09:06', text: '3 videos rejected for AI traces; candidates emailed' }, { t: '15 Dec 09:12', text: 'Shortlist computed: top 5 by final score' }].concat(S.log);
+  h += '<div class="cols"><div class="card" style="flex:2 1 420px;min-width:0"><h2 style="font-size:16px">Audit log <span class="muted" style="font-weight:500;font-size:13px">· F-33, cannot be edited</span></h2>' +
+    audit.map(function (a) { return '<div class="log"><span>' + a.t + '</span><span>' + esc(a.text) + '</span></div>'; }).join('') + '</div>' +
+    '<div class="card" style="flex:1 1 260px;min-width:0"><h2 style="font-size:16px">Bias check <span class="muted" style="font-weight:500;font-size:13px">· F-36</span></h2><p style="color:#3A404A">Pass rate to resume top 20, by group (synthetic labels):</p><div class="row between"><span>Group A</span><strong>6.6%</strong></div><div class="row between"><span>Group B</span><strong>6.2%</strong></div><p style="font-size:13px;color:#1E7A4C;font-weight:600">No gap above the 20% alert threshold</p></div></div>';
+  return h;
+}
+
+function managerView() {
+  var sl = shortList();
+  var h = S.sent ? '<div class="good"><strong>Shortlist ready:</strong> ' + sl.length + ' candidates, sent by Dev (recruiter) on 15 Dec 10:42. Ranked by final score; every score has its reasons.</div>'
+    : '<div class="warn row"><span><strong>Preview:</strong> the recruiter hasn\'t sent this shortlist yet.</span><button type="button" class="btn" data-act="send">Send it now (as recruiter)</button></div>';
+  h += '<div class="card"><div class="row between"><h2 style="font-size:18px">Shortlist</h2><span class="note">M4 · "why this person?" answered without a click (F-24)</span></div>';
+  sl.forEach(function (c, i) {
+    var d = S.decisions[c.id];
+    h += '<div class="sl"><div class="num">' + (i + 1) + '</div><div style="flex:1 1 260px;min-width:0"><div class="row" style="gap:8px"><strong style="font-size:16px">' + esc(c.name) + '</strong>' + (S.overrides[c.id] ? '<span class="pill p-amber">Added by recruiter override</span>' : '') + '</div><div style="color:#3A404A;margin-top:2px">' + esc(c.reason) + '</div></div>' +
+      '<div class="scores"><div><small>Final</small><b style="font-size:20px">' + c.final + '</b></div><div><small>Resume</small><b style="font-size:16px;font-weight:600">' + c.resume + '</b></div><div><small>Video</small><b style="font-size:16px;font-weight:600">' + c.video + '</b></div></div>' +
+      '<span class="pill ' + decPill(d && d.d) + '">' + (d ? d.d : 'No decision yet') + '</span><button type="button" class="btn outline" data-open="' + c.id + '">Open profile</button></div>';
+  });
+  return h + '</div>';
+}
+
+function profileView() {
+  var c = BY[S.profileId], short = c.video != null && isShort(c.id), d = S.decisions[c.id];
+  var audit = [{ t: '15 Dec 09:02', text: 'Resume scored: keyword ' + c.kw + ', contextual AI ' + c.ai + ' → ' + c.resume + ' (rank ' + c.rank + ')' },
+    c.video == null ? { t: '15 Dec 09:05', text: 'Video rejected: ' + c.tag } : { t: '15 Dec 09:05', text: 'Video AI-trace check passed' },
+    c.video == null ? { t: '15 Dec 09:06', text: 'Candidate emailed with the rejection reason' } : { t: '15 Dec 09:11', text: 'Transcript scored ' + c.video + ' → final ' + c.final }
+  ].concat(S.log.filter(function (l) { return l.text.indexOf(c.name) >= 0; }));
+  var h = '<div class="row"><button type="button" class="btn" data-go="manager">← Back to shortlist</button><button type="button" class="btn" data-go="recruiter">← Back to ranking</button></div>';
+  h += '<div class="card" style="flex-direction:row;flex-wrap:wrap;gap:16px 32px;align-items:center"><div style="flex:1 1 260px"><h2 style="font-size:24px">' + esc(c.name) + '</h2><p class="muted">' + c.years + ' years\' experience · resume rank ' + c.rank + ' · ' + (c.video == null ? 'Rejected: AI trace' : short ? 'Shortlisted' : 'Not shortlisted') + '</p></div>' +
+    '<div class="scores" style="gap:24px"><div><small>Final</small><b style="font-size:28px">' + (c.final == null ? 'n/a' : c.final) + '</b></div><div><small>Resume</small><b style="font-size:20px;font-weight:600">' + c.resume + '</b></div><div><small>Video</small><b style="font-size:20px;font-weight:600">' + (c.video == null ? 'n/a' : c.video) + '</b></div></div></div>';
+  h += '<div class="cols"><div class="half"><div class="card"><h3 style="font-size:16px">Resume · contextual AI score ' + c.ai + ' · keyword ' + c.kw + '</h3>' +
+    '<div class="row" style="gap:6px"><span class="muted" style="font-size:12px;font-weight:600;margin-right:4px">Matched</span>' + c.matched.map(function (m) { return '<span class="tag p-green">' + esc(m) + '</span>'; }).join('') + '</div>' +
+    '<div class="row" style="gap:6px"><span class="muted" style="font-size:12px;font-weight:600;margin-right:4px">Missing</span>' + (c.missing.length ? c.missing : ['None']).map(function (m) { return '<span class="tag p-grey">' + esc(m) + '</span>'; }).join('') + '</div>' +
+    '<p style="font-weight:600;margin-top:4px">Why this score</p><ul>' + list(c.aiReasons, 'li') + '</ul></div>' +
+    '<div class="card"><h3 style="font-size:16px">History <span class="muted" style="font-weight:500;font-size:13px">· audit log</span></h3>' + audit.map(function (a) { return '<div class="log"><span>' + a.t + '</span><span>' + esc(a.text) + '</span></div>'; }).join('') + '</div></div><div class="half">';
+  if (c.video != null) {
+    h += '<div class="card"><h3 style="font-size:16px">Video resume · transcript score ' + c.video + '</h3><div class="video"><svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Video player placeholder"><circle cx="32" cy="32" r="30" fill="#fff" fill-opacity=".15"/><path d="M26 20l18 12-18 12z" fill="#fff"/></svg><span>2:41</span></div>' +
+      '<div class="good" style="padding:8px 12px;font-size:13px"><strong>AI-trace check passed:</strong> ' + esc(c.device) + '</div><p style="font-weight:600;margin-top:4px">From the transcript</p>' + list(c.quotes, 'blockquote') +
+      '<p style="font-weight:600;margin-top:4px">Why this score <span class="muted" style="font-weight:500">(words only, never appearance or voice)</span></p><ul>' + list(c.videoReasons, 'li') + '</ul></div>';
+  } else {
+    h += '<div class="card" style="background:#FEF3F2;border-color:#F4C7C3"><h3 style="font-size:16px;color:#8A1C12">Rejected: AI trace in video</h3><code style="align-self:flex-start">' + esc(c.tag) + '</code><p style="color:#3A404A">Not transcribed or scored. The candidate was emailed this reason. This rule has no override.</p></div>';
+  }
+  h += '<div class="card"><h3 style="font-size:16px">Hiring decision</h3>' + (short
+    ? '<label for="dec-note" class="muted" style="font-size:13px">Note for the recruiter (optional)</label><textarea id="dec-note" rows="2" data-input="note">' + esc(S.noteDraft) + '</textarea><div class="row"><button type="button" class="btn green" data-decide="Interview">Interview</button><button type="button" class="btn red" data-decide="Reject">Reject</button></div>' +
+      (d ? '<span class="pill ' + decPill(d.d) + '" style="align-self:flex-start;white-space:normal">Saved: ' + d.d + ' · by Priya Nair' + (d.note ? ' · "' + esc(d.note) + '"' : '') + '</span>' : '')
+    : '<p class="muted">Only shortlisted candidates get a hiring decision. A recruiter can add this candidate with an override and a reason.</p>') + '</div></div></div>';
+  return h;
+}
+
+var TITLES = { apply: '', recruiter: 'Recruiter: resume ranking and video screening', manager: 'Hiring manager: shortlist', profile: 'Candidate profile' };
+function render() {
+  var body = S.view === 'apply' ? applyView() : S.view === 'recruiter' ? recruiterView() : S.view === 'manager' ? managerView() : profileView();
+  var top = S.view === 'apply' ? '' : '<div class="row between" style="align-items:flex-end"><div><p class="eyebrow">Lumen Retail (fictional) · Data Analyst · closed 18 Dec 2026</p><h1>' + TITLES[S.view] + '</h1></div><span class="muted" style="font-size:13px">Signed in as ' + (S.view === 'recruiter' ? 'Dev (recruiter)' : 'Priya Nair (hiring manager)') + '</span></div>';
+  document.getElementById('app').innerHTML = header() + '<main class="wrap">' + top + body + '</main><footer class="wrap">HireFunnel is a portfolio project. Companies, people and applications are fictional. <a href="https://github.com/justchakriii/hirefunnel-prototype">Source on GitHub</a></footer>';
+}
+
+function go(view) { S.view = view; S.overrideFor = null; if (location.hash !== '#' + view) history.replaceState(null, '', '#' + view); render(); window.scrollTo(0, 0); }
+function openProfile(id) { S.profileId = id; S.noteDraft = (S.decisions[id] && S.decisions[id].note) || ''; go('profile'); }
+
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('[data-go],[data-act],[data-tab],[data-open],[data-override],[data-decide]');
+  if (!t) return;
+  var ds = t.dataset, a = S.apply;
+  if (ds.go) return go(ds.go);
+  if (ds.tab) { S.tab = ds.tab; S.overrideFor = null; return render(); }
+  if (ds.open) return openProfile(ds.open);
+  if (ds.override) { S.overrideFor = ds.override; S.draft = ''; render(); var ta = document.getElementById('ov-reason'); if (ta) ta.focus(); return; }
+  if (ds.decide) {
+    var c = BY[S.profileId], note = S.noteDraft.trim();
+    S.decisions[c.id] = { d: ds.decide, note: note };
+    addLog('Hiring manager decision for ' + c.name + ': ' + ds.decide + (note ? ' ("' + note + '")' : ''));
+    return render();
+  }
+  switch (ds.act) {
+    case 'addResume': a.resume = true; break;
+    case 'rmResume': a.resume = false; break;
+    case 'addVideo': a.video = true; break;
+    case 'rmVideo': a.video = false; break;
+    case 'consent': a.consent = t.checked; break;
+    case 'submit': if (a.resume && a.video && a.consent) a.submitted = true; break;
+    case 'reset': S.apply = { resume: false, video: false, consent: false, submitted: false }; break;
+    case 'cancelOverride': S.overrideFor = null; S.draft = ''; break;
+    case 'confirmOverride':
+      if (!S.draft.trim()) return;
+      var of = BY[S.overrideFor], wasShort = isShort(of.id);
+      S.overrides[of.id] = { dir: wasShort ? 'out' : 'in', reason: S.draft.trim() };
+      addLog('Recruiter override: ' + of.name + (wasShort ? ' removed from' : ' added to') + ' shortlist. Reason: "' + S.draft.trim() + '"');
+      S.overrideFor = null; S.draft = ''; break;
+    case 'send': if (!S.sent) { S.sent = true; addLog('Shortlist (' + shortList().length + ') sent to Priya Nair'); } break;
+  }
+  render();
+});
+document.addEventListener('input', function (e) {
+  var k = e.target.dataset && e.target.dataset.input;
+  if (k === 'draft') { S.draft = e.target.value; var b = document.getElementById('ov-confirm'); if (b) b.disabled = !S.draft.trim(); }
+  if (k === 'note') S.noteDraft = e.target.value;
+});
+window.addEventListener('hashchange', function () { var v = location.hash.slice(1); if (TITLES.hasOwnProperty(v) && v !== S.view) go(v); });
+if (new URLSearchParams(location.search).get('notes') === 'off') document.body.classList.add('hide-notes');
+var start = location.hash.slice(1);
+S.view = TITLES.hasOwnProperty(start) ? start : 'apply';
+render();
+})();
+</script>
+</body>
+</html>
